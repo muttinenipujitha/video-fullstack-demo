@@ -1,0 +1,121 @@
+/*Background*/
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/*AUTH CARDS*/
+.auth-card {
+  background: #fff;
+  padding: 2rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 350px;
+  animation: fadeIn 0.5s ease;
+}
+
+.auth-box input,
+.auth-box select {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.auth-box button {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.auth-box button:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+.auth-box a {
+  color: #6a11cb;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+/*MAIN DASHBOARD */
+#main-content {
+  background: #fff;
+  border-radius: 15px;
+  padding: 2rem;
+  width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.5s ease;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#logout {
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload-section {
+  margin: 20px 0;
+  text-align: center;
+}
+
+#videos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-item {
+  border: 1px solid #eee;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  background: #6a11cb;
+  color: white;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+

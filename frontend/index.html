@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Upload Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+ 
+  <div class="auth-container" id="auth-container">
+   
+    <section id="login-section" class="auth-card">
+      <div class="auth-box">
+        <h2>Member Login</h2>
+        <input id="login-email" type="email" placeholder="Email" required autocomplete="email">
+        <input id="login-password" type="password" placeholder="Password" required autocomplete="current-password">
+        <button id="login">Login</button>
+        <p><a href="#" id="show-register">Create your Account → Register</a></p>
+      </div>
+    </section>
+
+   
+    <section id="register-section" class="auth-card" style="display:none;">
+      <div class="auth-box">
+        <h2>Create Account</h2>
+        <input id="reg-email" type="email" placeholder="Email" required autocomplete="email">
+        <input id="reg-password" type="password" placeholder="Password" required autocomplete="new-password">
+        <input id="reg-org" type="text" placeholder="Organization Name" required>
+        <select id="reg-role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button id="register">Register</button>
+        <p><a href="#" id="show-login">Already have an account? Login →</a></p>
+      </div>
+    </section>
+  </div>
+
+ 
+  <section id="main-content" style="display:none;">
+    <header>
+      <h1>🎥 Video Upload Portal</h1>
+      <button id="logout">Logout</button>
+    </header>
+
+    <div class="upload-section">
+      <input type="file" id="file" accept="video/*">
+      <button id="upload">Upload</button>
+      <div id="status"></div>
+    </div>
+
+    <div id="videos"></div>
+
+    <video id="player" controls width="720" style="display:none;margin-top:20px;border-radius:10px;"></video>
+  </section>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+

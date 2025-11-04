@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: video_demo
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - JWT_SECRET=supersecret_demo_change
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASS=example
+      - DB_NAME=video_demo
+      - UPLOAD_DIR=/usr/src/app/uploads   
+    volumes:
+      - ./uploads:/usr/src/app/uploads    # host <-> container sync
+      - ./frontend:/usr/src/app/frontend:ro
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  db_data:
